@@ -35,6 +35,21 @@ jobs:
       - name: SPA fallback
         run: cp dist/index.html dist/404.html
 
+      - name: Checkout preview
+        uses: actions/checkout@v4
+        with:
+          ref: selected-work-preview
+          path: preview-source
+
+      - name: Build preview
+        working-directory: preview-source
+        run: |
+          npm install
+          sed -i 's|basename="/mv.designworld"|basename="/mv.designworld/preview"|' src/App.jsx
+          npm run build -- --base=/mv.designworld/preview/
+          mkdir -p ../dist/preview
+          cp -a dist/. ../dist/preview/
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
