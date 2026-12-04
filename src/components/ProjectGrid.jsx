@@ -22,7 +22,7 @@ export default function ProjectGrid() {
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line transition-colors group-hover:bg-accent group-hover:text-on-accent sm:h-12 sm:w-12"><ArrowUpRight className="h-5 w-5" /></span>
               </div>
               <div className="overflow-hidden rounded-md">
-                <div className="media-zoom h-[clamp(220px,44vh,540px)] w-full">
+                <div className="media-zoom aspect-[19/6] w-full">
                   <MediaFrame src={project.image} alt={project.imageAlt} label={project.title} index={project.number} pathNote={project.image} className="h-full w-full" />
                 </div>
               </div>
