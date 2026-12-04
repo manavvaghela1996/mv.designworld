@@ -1,69 +1,16 @@
-name: Deploy GitHub Pages
-
+name: Preview Update
 on:
   push:
-    branches: [main, selected-work-preview]
-  workflow_dispatch:
-
+    branches: [selected-work-preview]
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: true
-
 jobs:
-  build:
+  validate:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          ref: main
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
-
-      - name: Install
-        run: npm install
-
-      - name: Build
-        run: npm run build
-
-      - name: SPA fallback
-        run: cp dist/index.html dist/404.html
-
-      - name: Checkout preview
-        uses: actions/checkout@v4
-        with:
-          ref: selected-work-preview
-          path: preview-source
-
-      - name: Build preview
-        working-directory: preview-source
-        run: |
-          npm install
-          sed -i 's|basename="/mv.designworld"|basename="/mv.designworld/preview"|' src/App.jsx
-          npm run build -- --base=/mv.designworld/preview/
-          mkdir -p ../dist/preview
-          cp -a dist/. ../dist/preview/
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - run: npm install
+      - run: npm run build
